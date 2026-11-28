@@ -84,3 +84,23 @@
 .login-card .session p { margin: 0 0 0.2rem; }
 .login-card .session a { color: inherit; font-weight: 700; text-underline-offset: 0.2em; }
 .login-card .caps { margin: 0.45rem 0 0; color: #744800; font-size: 0.88rem; }
+
+.login-card .login-recovery {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--brand-line);
+}
+
+.login-recovery summary, .login-card .recovery-link {
+  color: var(--brand-red-dark);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.login-recovery summary { cursor: pointer; }
+.login-recovery form, .login-card .recovery-link { margin-top: 0.8rem; }
+.login-card .recovery-link { display: inline-block; }
+.login-recovery input[type="email"] { margin-bottom: 0; }
+.login-card .recovery-message { margin-bottom: 0; }
+.reset-form input + label { margin-top: 1rem; }
