@@ -1,0 +1,436 @@
+.rec-admin {
+  --dashboard-radius: .2rem;
+  flex: 1;
+  background: var(--brand-paper);
+  color: var(--brand-ink);
+}
+
+.rec-admin .shell {
+  width: min(100% - clamp(2rem, 9vw, 9rem), 75rem);
+  margin-inline: auto;
+}
+
+.rec-admin .dashboard-masthead {
+  padding-block: clamp(1.8rem, 4vw, 3.2rem);
+  border-bottom: 3px solid var(--brand-red);
+  background: var(--brand-ink);
+  color: var(--brand-white);
+}
+
+.rec-admin .topbar,
+.rec-admin .section-head,
+.rec-admin .form-foot,
+.rec-admin .delivery-list-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.rec-admin .topbar {
+  flex-wrap: wrap;
+  gap: .9rem 1.5rem;
+}
+
+.rec-admin h1,
+.rec-admin h2,
+.rec-admin h3 {
+  margin: 0;
+  line-height: 1.12;
+  font-weight: 800;
+}
+
+.rec-admin h1 {
+  font-size: clamp(2rem, 4.7vw, 3.65rem);
+  letter-spacing: -.04em;
+  line-height: 1.05;
+}
+
+.rec-admin h2 {
+  margin-bottom: .45rem;
+  font-size: clamp(1.45rem, 2.6vw, 2.1rem);
+  letter-spacing: -.03em;
+}
+
+.rec-admin h3 {
+  font-size: 1.2rem;
+  letter-spacing: -.015em;
+}
+
+.rec-admin .dashboard-content {
+  padding-block: clamp(1.4rem, 3.4vw, 2.65rem) clamp(2.75rem, 6vw, 4.5rem);
+}
+
+.rec-admin .muted,
+.rec-admin .hint {
+  color: var(--brand-muted);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.rec-admin .muted {
+  margin: 0;
+  font-size: .95rem;
+}
+
+.rec-admin .hint {
+  margin: .55rem 0;
+  font-size: .87rem;
+}
+
+.rec-admin a {
+  color: var(--brand-red-dark);
+  text-underline-offset: .18em;
+}
+
+.rec-admin :is(button, .link-button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  max-width: 100%;
+  padding: .56rem .9rem;
+  border: 1px solid #b9a9ad;
+  border-radius: var(--dashboard-radius);
+  background: var(--brand-white);
+  color: var(--brand-ink);
+  font: 700 .9rem/1.25 Arial, Helvetica, sans-serif;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.rec-admin :is(button, .link-button):hover:not(:disabled) {
+  border-color: var(--brand-red-dark);
+  background: #fdf0f2;
+  color: var(--brand-red-dark);
+}
+
+.rec-admin button:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+.rec-admin .primary {
+  border-color: var(--brand-red);
+  background: var(--brand-red);
+  color: var(--brand-white);
+}
+
+.rec-admin .primary:hover:not(:disabled) {
+  border-color: var(--brand-red-dark);
+  background: var(--brand-red-dark);
+  color: var(--brand-white);
+}
+
+.rec-admin .quiet {
+  background: transparent;
+}
+
+.rec-admin .danger {
+  color: var(--brand-red-dark);
+}
+
+.rec-admin .dashboard-masthead .quiet {
+  border-color: #72696d;
+  color: var(--brand-white);
+}
+
+.rec-admin .dashboard-masthead .quiet:hover:not(:disabled) {
+  border-color: var(--brand-white);
+  background: #292528;
+  color: var(--brand-white);
+}
+
+.rec-admin :is(button, a, input, textarea, select):focus-visible {
+  outline: 2px solid var(--brand-red-dark);
+  outline-offset: 3px;
+}
+
+.rec-admin .dashboard-masthead :is(button, a):focus-visible {
+  outline-color: #ff7792;
+}
+
+.rec-admin .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.rec-admin .stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(.65rem, 1.5vw, 1.15rem);
+  margin: 0 0 clamp(1.4rem, 3vw, 2.4rem);
+}
+
+.rec-admin .stat,
+.rec-admin .panel,
+.rec-admin .job {
+  min-width: 0;
+  border: 1px solid var(--brand-line);
+  border-top: 3px solid var(--brand-red);
+  border-radius: var(--dashboard-radius);
+  background: var(--brand-white);
+}
+
+.rec-admin .stat {
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+  padding: clamp(.8rem, 2.3vw, 1.45rem);
+}
+
+.rec-admin .stat dt {
+  color: var(--brand-muted);
+  font-size: .88rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.rec-admin .stat dd {
+  margin: auto 0 0;
+  font-size: clamp(1.65rem, 3.4vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.rec-admin .tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--brand-line);
+  padding-bottom: .5rem;
+}
+
+.rec-admin .tabs button {
+  border-color: transparent;
+  background: transparent;
+}
+
+.rec-admin .tabs button[aria-pressed="true"] {
+  border-color: #edc1cc;
+  background: #fbe8ed;
+  color: var(--brand-red-dark);
+}
+
+.rec-admin .panel,
+.rec-admin .job {
+  padding: clamp(1rem, 2.8vw, 1.7rem);
+  overflow-wrap: anywhere;
+}
+
+.rec-admin .section-head {
+  margin-bottom: 1.2rem;
+}
+
+.rec-admin .fields,
+.rec-admin .filters,
+.rec-admin .jobs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.rec-admin .filters {
+  grid-template-columns: minmax(0, 1fr) minmax(10rem, 15rem);
+  margin-bottom: .9rem;
+}
+
+.rec-admin label {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: .45rem;
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.rec-admin label small {
+  color: var(--brand-muted);
+  font-size: .81rem;
+  font-weight: 400;
+}
+
+.rec-admin :is(input, textarea, select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.85rem;
+  padding: .65rem .75rem;
+  border: 1px solid #9f8a90;
+  border-radius: var(--dashboard-radius);
+  background: var(--brand-white);
+  color: var(--brand-ink);
+  color-scheme: light;
+  font: 400 1rem/1.45 Arial, Helvetica, sans-serif;
+}
+
+.rec-admin textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.rec-admin :is(input, textarea)::placeholder {
+  color: #665e61;
+  opacity: 1;
+}
+
+.rec-admin .wide {
+  grid-column: 1 / -1;
+}
+
+.rec-admin .form-foot {
+  margin-top: 1.35rem;
+}
+
+.rec-admin .notice {
+  margin-bottom: 1.15rem;
+  padding: .95rem 1.15rem;
+  border: 1px solid #edc1cc;
+  border-left: 3px solid var(--brand-red);
+  border-radius: var(--dashboard-radius);
+  background: #fff2f5;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.rec-admin :is(.copy-fallback, .muted.selected-customer) {
+  margin-bottom: 1.15rem;
+}
+
+.rec-admin .delivery-list-controls {
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: 1rem;
+}
+
+.rec-admin .job.selected {
+  border-color: var(--brand-red-dark);
+}
+
+.rec-admin .job-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: .65rem;
+}
+
+.rec-admin .badge {
+  display: inline-block;
+  padding: .38rem .62rem;
+  border-radius: 100vw;
+  background: #f2e8ec;
+  color: #5d3040;
+  font-size: .76rem;
+  font-weight: 700;
+}
+
+.rec-admin .badge[data-status="Collected"] {
+  background: #f8e9c7;
+  color: #614106;
+}
+
+.rec-admin .badge[data-status="In Transit"] {
+  background: #e2edf8;
+  color: #234b6b;
+}
+
+.rec-admin .badge[data-status="Delivered"] {
+  background: #e0f1e6;
+  color: #215337;
+}
+
+.rec-admin .route {
+  display: grid;
+  gap: .8rem;
+  margin-block: 1rem;
+  padding-block: 1rem;
+  border-block: 1px solid var(--brand-line);
+}
+
+.rec-admin .route dt {
+  margin-bottom: .2rem;
+  color: var(--brand-muted);
+  font-size: .78rem;
+  font-weight: 700;
+}
+
+.rec-admin .route dd {
+  margin: 0;
+  font-size: .95rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.rec-admin .job .actions {
+  margin-top: 1rem;
+}
+
+.rec-admin .empty {
+  padding: clamp(1.6rem, 5vw, 2.75rem) 1rem;
+  border: 1px dashed #b9a9ad;
+  border-radius: var(--dashboard-radius);
+  background: var(--brand-white);
+  text-align: center;
+}
+
+.rec-admin .empty h3 {
+  margin-bottom: .5rem;
+}
+
+.rec-admin .empty button {
+  margin-top: 1.1rem;
+}
+
+.rec-admin .update {
+  max-width: 48rem;
+  margin-inline: auto;
+  scroll-margin-top: 1.25rem;
+}
+
+.rec-admin .proof {
+  display: block;
+  max-width: 100%;
+  max-height: 19rem;
+  margin-top: .6rem;
+  border-radius: var(--dashboard-radius);
+  object-fit: contain;
+}
+
+@media (max-width: 700px) {
+  .rec-admin .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rec-admin :is(.fields, .filters, .jobs) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rec-admin :is(.section-head, .form-foot) {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: .8rem;
+  }
+
+  .rec-admin .form-foot button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .rec-admin .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .2rem;
+  }
+
+  .rec-admin .tabs button {
+    min-width: 0;
+    padding-inline: .2rem;
+    font-size: .8rem;
+  }
+}
