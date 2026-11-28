@@ -1,9 +1,71 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "../lib/supabaseClient";
 import { SiteFooter, SiteHeader } from "../components/Brand";
 import "./login.css";
+
+function PasswordResetRequest() {
+  const details = useRef(null);
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    if (window.location.hash === "#forgot-password") {
+      details.current.open = true;
+    }
+  }, []);
+
+  async function requestReset(event) {
+    event.preventDefault();
+    if (sending) return;
+
+    const email = String(new FormData(event.currentTarget).get("email") || "").trim();
+    setSending(true);
+    setMessage("");
+
+    try {
+      const { hostname, origin } = window.location;
+      const recoveryOrigin = ["localhost", "127.0.0.1", "[::1]"].includes(hostname)
+        ? origin
+        : "https://track.richmondexpresscouriers.co.uk";
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: new URL("/reset-password", recoveryOrigin).href,
+      });
+
+      if (error?.status === 429) {
+        setMessage("Too many requests. Wait a moment and try again.");
+      } else if (error) {
+        setMessage("We couldn’t request a reset link. Try again in a moment.");
+      } else {
+        setSent(true);
+      }
+    } catch {
+      setMessage("Unable to connect. Check your internet connection and try again.");
+    } finally {
+      setSending(false);
+    }
+  }
+
+  return (
+    <details className="login-recovery" id="forgot-password" ref={details}>
+      <summary>Forgot password?</summary>
+      {sent ? (
+        <p className="recovery-message" role="status">If there’s a dashboard account for that email address, a password reset link will arrive shortly. Check your junk folder if needed.</p>
+      ) : (
+        <form onSubmit={requestReset} aria-busy={sending}>
+          <label htmlFor="recovery-email">Your dashboard email address</label>
+          <input id="recovery-email" name="email" type="email" autoComplete="email" required />
+          {message && <p className="error" role="alert">{message}</p>}
+          <button className="submit" type="submit" disabled={sending}>
+            {sending ? "Requesting link…" : "Send reset link"}
+          </button>
+        </form>
+      )}
+    </details>
+  );
+}
 
 export default function LoginPage() {
 const router = useRouter();
@@ -43,7 +105,9 @@ return <>
 {capsLock && <p className="caps" id="caps-warning">Caps Lock is on.</p>}
 {message && <p className="error" role="alert">{message}</p>}
 <button className="submit" type="submit" disabled={loading}>{loading ? "Signing in…" : "Sign in →"}</button>
-</form></section>
+</form>
+<PasswordResetRequest />
+</section>
 <a className="back" href="/">← Customer tracking</a>
 </div></main>
 <SiteFooter staff />
